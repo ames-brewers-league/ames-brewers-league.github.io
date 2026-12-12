@@ -7,7 +7,7 @@ from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader
 
-from src import competition, config, leaderboard, minutes, sponsor
+from src import competition, config, leaderboard, minutes
 
 PUBLISH_DIR = Path("publish")
 TEMPLATE_DIR = Path("templates")
@@ -44,14 +44,11 @@ def main():
     history, upcoming = competition.split_competition_list(comps, dt.date.today())
     lboards = leaderboard.create_leaderboards(comps)
     mins = sorted(minutes.load(conf.minutes), key=lambda m: m.date, reverse=True)
-    sponsors = sponsor.load(conf.sponsors)
-    sponsor_rows = sponsor.batch(sponsors, 3)
     render(env, "index.html")
     render(env, "minutes.html", minutes=mins)
     render(env, "leaderboard.html", leaderboards=lboards)
     render(env, "results.html", competitions=history)
     render(env, "upcoming.html", competitions=upcoming)
-    render(env, "raffle.html", sponsor_rows=sponsor_rows)
 
 
 if __name__ == "__main__":

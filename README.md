@@ -60,7 +60,7 @@ Store PDF files of recorded meeting minutes in this directory. The file structur
 
 1. Create a PDF of the meeting minutes as YYYY-MM.pdf in the configured minutes directory.
 2. Add to or update the `competitions.json` dataset.
-3. Generate the HTML updates from the data files: `uv run generate.py`.
+3. Generate the HTML updates from the data files: `uv run main.py`.
 4. Commit and push the changes.
 5. GitHub Actions will deploy the static site content.
 6. Visit http://www.amesbrewersleague.org to confirm the changes.

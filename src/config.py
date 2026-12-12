@@ -11,7 +11,6 @@ class Config:
 
     competitions: Path
     minutes: Path
-    sponsors: Path
 
 
 def load(file_path: Path) -> Config:

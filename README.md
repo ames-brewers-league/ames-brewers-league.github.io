@@ -56,20 +56,6 @@ Store PDF files of recorded meeting minutes in this directory. The file structur
     └── 2016-02.pdf
 ```
 
-### raffle_sponsors.json
-
-This file contains an array of raffle sponsors. An example is shown below.
-
-```json
-[
-    {
-        "name": "Super Awesome Brewing Supply Co.",
-        "url": "http://.../",
-        "logo_url": "https://.../logo.jpg"
-    }
-]
-```
-
 ## Monthly Update
 
 1. Create a PDF of the meeting minutes as YYYY-MM.pdf in the configured minutes directory.
